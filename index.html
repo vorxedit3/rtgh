@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Add the bot to your server</h1>
+  <p class="muted">A server administrator must approve the installation through Discord.</p>
+
+  {% if not configured %}
+    <div class="alert">Setup is incomplete. Create <code>.env</code> with your Discord credentials before installing the bot.</div>
+  {% endif %}
+
+  <form action="{{ url_for('invite') }}" method="get">
+    <label for="guild_id">Discord server ID</label>
+    <input id="guild_id" name="guild_id" inputmode="numeric" pattern="[0-9]+" placeholder="e.g. 123456789012345678" required>
+    <button type="submit">Continue to Discord</button>
+  </form>
+
+  <p class="hint">You must have <strong>Manage Server</strong> permission on the server you select.</p>
+  <p class="stat">{{ install_count }} server{{ '' if install_count == 1 else 's' }} installed</p>
+{% endblock %}

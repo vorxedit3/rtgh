@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Bot installed</h1>
+  <p>The bot was authorized for server <code>{{ guild_id }}</code>.</p>
+  <p class="muted">You can close this window. If the bot does not appear, check the server’s member list or reinstall it.</p>
+  <a class="button" href="{{ url_for('index') }}">Install another server</a>
+{% endblock %}
